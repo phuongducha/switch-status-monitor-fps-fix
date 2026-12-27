@@ -1,10 +1,8 @@
 # Status Monitor FPS fix (Switch)
 
-*English below*
+Mình chơi mấy game port nặng trên Switch hack thì bảng đo FPS cứ đứng im ở 0 FPS hoặc đứng im ở 60 FPS , ko đo gì cả. Thoát game ra thì số mới nhảy. Đổi mấy bản Status Monitor khác vẫn bị, nên mình sửa thẳng vào bản 1.4.1+r5. Giờ ở trong game số đã nhảy bình thường.
 
-Mình chơi mấy game port nặng trên Switch hack thì bảng đo FPS cứ đứng im ở 0 hoặc 60. Thoát game ra thì số mới nhảy. Đổi mấy bản Status Monitor khác vẫn bị, nên mình sửa thẳng vào bản 1.4.1+r5. Giờ ở trong game số đã nhảy bình thường.
-
-Bạn nào bị giống vậy thì lấy về dùng thử.
+Bạn bị giống thì thử dùng xem sao 
 
 ## Cài thế nào
 
