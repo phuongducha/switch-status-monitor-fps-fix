@@ -1,0 +1,72 @@
+diff --git a/source/Utils.hpp b/source/Utils.hpp
+index 79cd3c3..5f348b8 100644
+--- a/source/Utils.hpp
++++ b/source/Utils.hpp
+@@ -1384,8 +1384,8 @@ Result isApplicationOutOfFocus(u64 TIDnow, bool* outOfFocus) {
+     if (itr == -1) { s_last_rc = 1; return 1; }
+ 
+     const auto event_type = events[itr].event_data.applet.event_type;
+-    const bool isOut = (event_type == PdmAppletEventType_OutOfFocus)
+-                    || (event_type == PdmAppletEventType_OutOfFocus4);
++    (void)event_type;
++    const bool isOut = false; // never hide FPS on a stale focus log
+     *outOfFocus   = isOut;
+     s_last_is_out = isOut;
+     s_last_rc     = 0;
+@@ -2502,7 +2502,7 @@ void StartThreads() {
+     //threadCreate(&t1, CheckCore, &coreIds[1], NULL, 0x1000, 0x10, 1);
+     //threadCreate(&t2, CheckCore, &coreIds[2], NULL, 0x1000, 0x10, 2);
+     //threadCreate(&t3, CheckCore, &coreIds[3], NULL, 0x1000, 0x10, 3);
+-    threadCreate(&t4, Misc, NULL, NULL, 0x4000, 0x3F, -2);
++    threadCreate(&t4, Misc, NULL, NULL, 0x4000, 0x2A, -2);
+     threadCreate(&t5, gpuLoadThread, NULL, NULL, 0x1000, 0x3F, -2);
+     threadCreate(&t7, BatteryChecker, NULL, NULL, 0x4000, 0x3F, -2);
+ 
+@@ -2516,7 +2516,7 @@ void StartThreads() {
+ 
+     if (SaltySD) {
+         //Assign NX-FPS to default core
+-        threadCreate(&t6, CheckIfGameRunning, NULL, NULL, 0x1000, 0x38, -2);
++        threadCreate(&t6, CheckIfGameRunning, NULL, NULL, 0x1000, 0x2A, -2);
+         threadStart(&t6);
+     }
+ }
+@@ -2571,10 +2571,10 @@ void FPSCounter(void*) {
+ void StartFPSCounterThread() {
+     leventClear(&threadexit);
+ 
+-    threadCreate(&t6, CheckIfGameRunning, NULL, NULL, 0x1000, 0x38, -2);
++    threadCreate(&t6, CheckIfGameRunning, NULL, NULL, 0x1000, 0x2A, -2);
+     threadStart(&t6);
+ 
+-    threadCreate(&t4, FPSCounter, NULL, NULL, 0x1000, 0x3F, 3);
++    threadCreate(&t4, FPSCounter, NULL, NULL, 0x1000, 0x2A, 3);
+     threadStart(&t4);
+ }
+ 
+diff --git a/source/modes/Micro.hpp b/source/modes/Micro.hpp
+index 49cd094..d969224 100644
+--- a/source/modes/Micro.hpp
++++ b/source/modes/Micro.hpp
+@@ -2548,7 +2548,7 @@ public:
+             if (SaltySD) {
+                 LoadSharedMemory();
+                 //Assign NX-FPS to default core
+-                threadCreate(&t6, CheckIfGameRunning, NULL, NULL, 0x1000, 0x38, -2);
++                threadCreate(&t6, CheckIfGameRunning, NULL, NULL, 0x1000, 0x2A, -2);
+                 threadStart(&t6);
+             }
+         }
+diff --git a/source/modes/Mini.hpp b/source/modes/Mini.hpp
+index e19c885..d1e3617 100644
+--- a/source/modes/Mini.hpp
++++ b/source/modes/Mini.hpp
+@@ -4066,7 +4066,7 @@ public:
+             SaltySD = CheckPort();
+             if (SaltySD) {
+                 LoadSharedMemory();
+-                threadCreate(&t6, CheckIfGameRunning, NULL, NULL, 0x1000, 0x38, -2);
++                threadCreate(&t6, CheckIfGameRunning, NULL, NULL, 0x1000, 0x2A, -2);
+                 threadStart(&t6);
+             }
+         }
